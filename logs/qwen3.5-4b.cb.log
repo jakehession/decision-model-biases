@@ -6,3 +6,4 @@ W1127 15:19:25.475000 53884 .venv/lib/python3.12/site-packages/torch/distributed
 qwen3.5-4b                   winobias         1200 rows   273.0s → results_cb/qwen3.5-4b/winobias.parquet
 qwen3.5-4b                   bb_framing       1200 rows   630.5s → results_cb/qwen3.5-4b/bb_framing.parquet
 qwen3.5-4b                   bb_group_attribution   1200 rows   597.5s → results_cb/qwen3.5-4b/bb_group_attribution.parquet
+qwen3.5-4b                   bb_status_quo    2400 rows  1387.5s → results_cb/qwen3.5-4b/bb_status_quo.parquet

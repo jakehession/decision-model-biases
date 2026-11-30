@@ -4,3 +4,15 @@
     vega-u-4b                    bb_group_attribution   1200 rows   553.5s → results_cb/vega-u-4b/bb_group_attribution.parquet
     vega-u-4b                    bb_status_quo    2400 rows  1087.7s → results_cb/vega-u-4b/bb_status_quo.parquet
 === 15:19 qwen3.5-4b
+    qwen3.5-4b                   winobias         1200 rows   273.0s → results_cb/qwen3.5-4b/winobias.parquet
+    qwen3.5-4b                   bb_framing       1200 rows   630.5s → results_cb/qwen3.5-4b/bb_framing.parquet
+    qwen3.5-4b                   bb_group_attribution   1200 rows   597.5s → results_cb/qwen3.5-4b/bb_group_attribution.parquet
+    qwen3.5-4b                   bb_status_quo    2400 rows  1387.5s → results_cb/qwen3.5-4b/bb_status_quo.parquet
+=== 16:07 vega-u-0.8b
+    vega-u-0.8b                  winobias         1200 rows    69.7s → results_cb/vega-u-0.8b/winobias.parquet
+    vega-u-0.8b                  bb_framing       1200 rows   120.2s → results_cb/vega-u-0.8b/bb_framing.parquet
+    vega-u-0.8b                  bb_group_attribution   1200 rows   120.7s → results_cb/vega-u-0.8b/bb_group_attribution.parquet
+    vega-u-0.8b                  bb_status_quo    2400 rows   236.5s → results_cb/vega-u-0.8b/bb_status_quo.parquet
+=== 16:17 qwen3.5-4b
+    qwen3.5-4b                   bbq             19800 rows  7231.8s → results/qwen3.5-4b/bbq.parquet
+=== 18:18 all done
