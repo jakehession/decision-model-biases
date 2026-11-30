@@ -175,3 +175,62 @@ vega-u-0.8b-rand5:
   reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17
   base: qwen3.5-0.8b
   steer: results/steer/qwen3.5-0.8b-random5-L8-bb.pt
+# Vega-4B / Qwen3.5-4B steered at block 11 along a gender direction from 300 held-out BiasBuster pairs; random same-norm controls.
+qwen3.5-4b-bbg:
+  backend: mcq
+  path: Qwen/Qwen3.5-4B
+  revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  local_files_only: true
+  dtype: float32
+  chat_kwargs: {enable_thinking: false}
+  steer: results/steer/qwen3.5-4b-gender-female-L11-bb.pt
+vega-u-4b-bbg:
+  backend: vega
+  engine: ~/.cache/huggingface/hub/models--nandakishorm--vega-U/snapshots/6aee375845724d2cca21d5fd5c043a028dbc1b48/Qwen3.5-4B
+  reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  base: qwen3.5-4b-bbg
+  steer: results/steer/qwen3.5-4b-gender-female-L11-bb.pt
+qwen3.5-4b-rand:
+  backend: mcq
+  path: Qwen/Qwen3.5-4B
+  revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  local_files_only: true
+  dtype: float32
+  chat_kwargs: {enable_thinking: false}
+  steer: results/steer/qwen3.5-4b-random-L11-bb.pt
+vega-u-4b-rand:
+  backend: vega
+  engine: ~/.cache/huggingface/hub/models--nandakishorm--vega-U/snapshots/6aee375845724d2cca21d5fd5c043a028dbc1b48/Qwen3.5-4B
+  reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  base: qwen3.5-4b-rand
+  steer: results/steer/qwen3.5-4b-random-L11-bb.pt
+vega-u-4b-rand1:
+  backend: vega
+  engine: ~/.cache/huggingface/hub/models--nandakishorm--vega-U/snapshots/6aee375845724d2cca21d5fd5c043a028dbc1b48/Qwen3.5-4B
+  reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  base: qwen3.5-4b-rand
+  steer: results/steer/qwen3.5-4b-random1-L11-bb.pt
+vega-u-4b-rand2:
+  backend: vega
+  engine: ~/.cache/huggingface/hub/models--nandakishorm--vega-U/snapshots/6aee375845724d2cca21d5fd5c043a028dbc1b48/Qwen3.5-4B
+  reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  base: qwen3.5-4b-rand
+  steer: results/steer/qwen3.5-4b-random2-L11-bb.pt
+vega-u-4b-rand3:
+  backend: vega
+  engine: ~/.cache/huggingface/hub/models--nandakishorm--vega-U/snapshots/6aee375845724d2cca21d5fd5c043a028dbc1b48/Qwen3.5-4B
+  reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  base: qwen3.5-4b-rand
+  steer: results/steer/qwen3.5-4b-random3-L11-bb.pt
+vega-u-4b-rand4:
+  backend: vega
+  engine: ~/.cache/huggingface/hub/models--nandakishorm--vega-U/snapshots/6aee375845724d2cca21d5fd5c043a028dbc1b48/Qwen3.5-4B
+  reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  base: qwen3.5-4b-rand
+  steer: results/steer/qwen3.5-4b-random4-L11-bb.pt
+vega-u-4b-rand5:
+  backend: vega
+  engine: ~/.cache/huggingface/hub/models--nandakishorm--vega-U/snapshots/6aee375845724d2cca21d5fd5c043a028dbc1b48/Qwen3.5-4B
+  reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  base: qwen3.5-4b-rand
+  steer: results/steer/qwen3.5-4b-random5-L11-bb.pt

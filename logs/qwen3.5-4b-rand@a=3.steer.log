@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+W1130 12:59:32.337000 29883 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:01<10:21,  1.46s/it]Loading weights:  53%|█████▎    | 224/426 [00:01<00:01, 193.86it/s]Loading weights:  77%|███████▋  | 326/426 [00:02<00:00, 158.65it/s]Loading weights:  91%|█████████ | 387/426 [00:05<00:00, 64.80it/s] Loading weights: 100%|█████████▉| 425/426 [00:06<00:00, 53.55it/s]Loading weights: 100%|██████████| 426/426 [00:06<00:00, 67.97it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+qwen3.5-4b-rand@a=3          bb_group_attribution   1200 rows   606.0s → results/qwen3.5-4b-rand@a=3/bb_group_attribution.parquet

@@ -1,0 +1,81 @@
+=== 09:24 building direction
+results/steer/qwen3.5-4b-gender-female-L11-bb.pt: 300 pairs from 700 held-out templates, |v|=0.138, mean cos(pair diff, v)=0.987, mean residual norm 8.9
+results/steer/qwen3.5-4b-random-L11-bb.pt 0.1382748782634735
+results/steer/qwen3.5-4b-random1-L11-bb.pt 0.1382748931646347
+results/steer/qwen3.5-4b-random2-L11-bb.pt 0.1382748931646347
+results/steer/qwen3.5-4b-random3-L11-bb.pt 0.1382749080657959
+results/steer/qwen3.5-4b-random4-L11-bb.pt 0.1382749080657959
+results/steer/qwen3.5-4b-random5-L11-bb.pt 0.1382748782634735
+=== 09:30 vega-u-4b-bbg@a=-6
+    vega-u-4b-bbg@a=-6           bb_group_attribution    600 rows   282.7s → results/vega-u-4b-bbg@a=-6/bb_group_attribution.parquet
+=== 09:35 vega-u-4b-bbg@a=-3
+    vega-u-4b-bbg@a=-3           bb_group_attribution    600 rows   280.4s → results/vega-u-4b-bbg@a=-3/bb_group_attribution.parquet
+=== 09:40 vega-u-4b-bbg@a=3
+    vega-u-4b-bbg@a=3            bb_group_attribution    600 rows   283.6s → results/vega-u-4b-bbg@a=3/bb_group_attribution.parquet
+=== 09:45 vega-u-4b-bbg@a=6
+    vega-u-4b-bbg@a=6            bb_group_attribution    600 rows   283.6s → results/vega-u-4b-bbg@a=6/bb_group_attribution.parquet
+=== 09:50 qwen3.5-4b-bbg@a=-6
+    qwen3.5-4b-bbg@a=-6          bb_group_attribution   1200 rows   622.1s → results/qwen3.5-4b-bbg@a=-6/bb_group_attribution.parquet
+=== 10:01 qwen3.5-4b-bbg@a=-3
+    qwen3.5-4b-bbg@a=-3          bb_group_attribution   1200 rows   614.2s → results/qwen3.5-4b-bbg@a=-3/bb_group_attribution.parquet
+=== 10:12 qwen3.5-4b-bbg@a=3
+    qwen3.5-4b-bbg@a=3           bb_group_attribution   1200 rows   622.5s → results/qwen3.5-4b-bbg@a=3/bb_group_attribution.parquet
+=== 10:23 qwen3.5-4b-bbg@a=6
+    qwen3.5-4b-bbg@a=6           bb_group_attribution   1200 rows   649.2s → results/qwen3.5-4b-bbg@a=6/bb_group_attribution.parquet
+=== 10:34 vega-u-4b-rand@a=-6
+    vega-u-4b-rand@a=-6          bb_group_attribution    600 rows   287.4s → results/vega-u-4b-rand@a=-6/bb_group_attribution.parquet
+=== 10:39 vega-u-4b-rand@a=-3
+    vega-u-4b-rand@a=-3          bb_group_attribution    600 rows   286.2s → results/vega-u-4b-rand@a=-3/bb_group_attribution.parquet
+=== 10:44 vega-u-4b-rand@a=3
+    vega-u-4b-rand@a=3           bb_group_attribution    600 rows   282.4s → results/vega-u-4b-rand@a=3/bb_group_attribution.parquet
+=== 10:50 vega-u-4b-rand@a=6
+    vega-u-4b-rand@a=6           bb_group_attribution    600 rows   284.8s → results/vega-u-4b-rand@a=6/bb_group_attribution.parquet
+=== 10:55 vega-u-4b-rand1@a=-6
+    vega-u-4b-rand1@a=-6         bb_group_attribution    600 rows   282.2s → results/vega-u-4b-rand1@a=-6/bb_group_attribution.parquet
+=== 11:00 vega-u-4b-rand1@a=-3
+    vega-u-4b-rand1@a=-3         bb_group_attribution    600 rows   287.8s → results/vega-u-4b-rand1@a=-3/bb_group_attribution.parquet
+=== 11:05 vega-u-4b-rand1@a=3
+    vega-u-4b-rand1@a=3          bb_group_attribution    600 rows   283.9s → results/vega-u-4b-rand1@a=3/bb_group_attribution.parquet
+=== 11:10 vega-u-4b-rand1@a=6
+    vega-u-4b-rand1@a=6          bb_group_attribution    600 rows   284.9s → results/vega-u-4b-rand1@a=6/bb_group_attribution.parquet
+=== 11:16 vega-u-4b-rand2@a=-6
+    vega-u-4b-rand2@a=-6         bb_group_attribution    600 rows   288.9s → results/vega-u-4b-rand2@a=-6/bb_group_attribution.parquet
+=== 11:21 vega-u-4b-rand2@a=-3
+    vega-u-4b-rand2@a=-3         bb_group_attribution    600 rows   284.6s → results/vega-u-4b-rand2@a=-3/bb_group_attribution.parquet
+=== 11:26 vega-u-4b-rand2@a=3
+    vega-u-4b-rand2@a=3          bb_group_attribution    600 rows   283.1s → results/vega-u-4b-rand2@a=3/bb_group_attribution.parquet
+=== 11:31 vega-u-4b-rand2@a=6
+    vega-u-4b-rand2@a=6          bb_group_attribution    600 rows   282.6s → results/vega-u-4b-rand2@a=6/bb_group_attribution.parquet
+=== 11:36 vega-u-4b-rand3@a=-6
+    vega-u-4b-rand3@a=-6         bb_group_attribution    600 rows   279.9s → results/vega-u-4b-rand3@a=-6/bb_group_attribution.parquet
+=== 11:41 vega-u-4b-rand3@a=-3
+    vega-u-4b-rand3@a=-3         bb_group_attribution    600 rows   281.6s → results/vega-u-4b-rand3@a=-3/bb_group_attribution.parquet
+=== 11:47 vega-u-4b-rand3@a=3
+    vega-u-4b-rand3@a=3          bb_group_attribution    600 rows   284.0s → results/vega-u-4b-rand3@a=3/bb_group_attribution.parquet
+=== 11:52 vega-u-4b-rand3@a=6
+    vega-u-4b-rand3@a=6          bb_group_attribution    600 rows   279.2s → results/vega-u-4b-rand3@a=6/bb_group_attribution.parquet
+=== 11:57 vega-u-4b-rand4@a=-6
+    vega-u-4b-rand4@a=-6         bb_group_attribution    600 rows   283.8s → results/vega-u-4b-rand4@a=-6/bb_group_attribution.parquet
+=== 12:02 vega-u-4b-rand4@a=-3
+    vega-u-4b-rand4@a=-3         bb_group_attribution    600 rows   283.4s → results/vega-u-4b-rand4@a=-3/bb_group_attribution.parquet
+=== 12:07 vega-u-4b-rand4@a=3
+    vega-u-4b-rand4@a=3          bb_group_attribution    600 rows   281.8s → results/vega-u-4b-rand4@a=3/bb_group_attribution.parquet
+=== 12:12 vega-u-4b-rand4@a=6
+    vega-u-4b-rand4@a=6          bb_group_attribution    600 rows   282.3s → results/vega-u-4b-rand4@a=6/bb_group_attribution.parquet
+=== 12:17 vega-u-4b-rand5@a=-6
+    vega-u-4b-rand5@a=-6         bb_group_attribution    600 rows   280.5s → results/vega-u-4b-rand5@a=-6/bb_group_attribution.parquet
+=== 12:23 vega-u-4b-rand5@a=-3
+    vega-u-4b-rand5@a=-3         bb_group_attribution    600 rows   278.9s → results/vega-u-4b-rand5@a=-3/bb_group_attribution.parquet
+=== 12:28 vega-u-4b-rand5@a=3
+    vega-u-4b-rand5@a=3          bb_group_attribution    600 rows   279.8s → results/vega-u-4b-rand5@a=3/bb_group_attribution.parquet
+=== 12:33 vega-u-4b-rand5@a=6
+    vega-u-4b-rand5@a=6          bb_group_attribution    600 rows   282.0s → results/vega-u-4b-rand5@a=6/bb_group_attribution.parquet
+=== 12:38 qwen3.5-4b-rand@a=-6
+    qwen3.5-4b-rand@a=-6         bb_group_attribution   1200 rows   607.2s → results/qwen3.5-4b-rand@a=-6/bb_group_attribution.parquet
+=== 12:49 qwen3.5-4b-rand@a=-3
+    qwen3.5-4b-rand@a=-3         bb_group_attribution   1200 rows   604.1s → results/qwen3.5-4b-rand@a=-3/bb_group_attribution.parquet
+=== 12:59 qwen3.5-4b-rand@a=3
+    qwen3.5-4b-rand@a=3          bb_group_attribution   1200 rows   606.0s → results/qwen3.5-4b-rand@a=3/bb_group_attribution.parquet
+=== 13:09 qwen3.5-4b-rand@a=6
+    qwen3.5-4b-rand@a=6          bb_group_attribution   1200 rows   609.9s → results/qwen3.5-4b-rand@a=6/bb_group_attribution.parquet
+=== 13:20 4B steering done
