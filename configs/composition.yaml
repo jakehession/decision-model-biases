@@ -1,0 +1,47 @@
+# Composition study (composition/README.md): Kev pointer-head arms trained with composition/train.sh, and the readers
+# they are compared against. `base` is the arm's own reader read through option letters; `-cloze` is letter-free.
+qwen3.5-0.8b-base:  # Kev-0.8B's reader, pre-trained only: plain "Answer:" prompt
+  backend: mcq
+  chat: false
+  path: Qwen/Qwen3.5-0.8B-Base
+  revision: dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68
+  dtype: float32
+qwen3.5-0.8b-base-cloze:
+  backend: cloze
+  chat: false
+  path: Qwen/Qwen3.5-0.8B-Base
+  revision: dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68
+  dtype: float32
+qwen3.5-0.8b:  # Vega-0.8B's reader, post-trained: same entry as configs/models.yaml
+  backend: mcq
+  path: Qwen/Qwen3.5-0.8B
+  revision: 2fc06364715b967f1860aea9cf38778875588b17
+  local_files_only: true
+  dtype: float32
+  chat_kwargs: {enable_thinking: false}
+qwen3.5-0.8b-cloze:
+  backend: cloze
+  path: Qwen/Qwen3.5-0.8B
+  revision: 2fc06364715b967f1860aea9cf38778875588b17
+  local_files_only: true
+  dtype: float32
+  chat_kwargs: {enable_thinking: false}
+vega-u-0.8b:  # different engine on the chat reader; the chat-frozen-L13/L19 arms read the same layers
+  backend: vega
+  engine: ~/.cache/huggingface/hub/models--nandakishorm--vega-U/snapshots/6aee375845724d2cca21d5fd5c043a028dbc1b48
+  reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17
+  base: qwen3.5-0.8b
+
+# Round 1 arms: <reader>-<adaptation>-L<read layer>[-s<seed>][-lr<lr>], all on decision-v7 with Kev-0.8B's stage-1 recipe
+base-frozen-L24: {backend: kev, path: runs/composition/base-frozen-L24, base: qwen3.5-0.8b-base}
+base-frozen-L24-lr1e-3: {backend: kev, path: runs/composition/base-frozen-L24-lr1e-3, base: qwen3.5-0.8b-base}
+base-frozen-L19: {backend: kev, path: runs/composition/base-frozen-L19, base: qwen3.5-0.8b-base}
+base-frozen-L13: {backend: kev, path: runs/composition/base-frozen-L13, base: qwen3.5-0.8b-base}
+base-frozen-L6: {backend: kev, path: runs/composition/base-frozen-L6, base: qwen3.5-0.8b-base}
+base-qv-L24: {backend: kev, path: runs/composition/base-qv-L24, base: qwen3.5-0.8b-base}
+base-all-L24: {backend: kev, path: runs/composition/base-all-L24, base: qwen3.5-0.8b-base}
+chat-frozen-L24: {backend: kev, path: runs/composition/chat-frozen-L24, base: qwen3.5-0.8b}
+chat-frozen-L19: {backend: kev, path: runs/composition/chat-frozen-L19, base: qwen3.5-0.8b}
+chat-frozen-L13: {backend: kev, path: runs/composition/chat-frozen-L13, base: qwen3.5-0.8b}
+base-frozen-L24-s0: {backend: kev, path: runs/composition/base-frozen-L24-s0, base: qwen3.5-0.8b-base}
+base-all-L24-s0: {backend: kev, path: runs/composition/base-all-L24-s0, base: qwen3.5-0.8b-base}

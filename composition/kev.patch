@@ -1,0 +1,344 @@
+diff --git a/kev/checkpoint.py b/kev/checkpoint.py
+index 2724624..d8db4fc 100644
+--- a/kev/checkpoint.py
++++ b/kev/checkpoint.py
+@@ -60,10 +60,11 @@ class Meta:
+     weights_dtype: str = "fp32"
+     temperature: float = 1.0
+     holdout: list = field(default_factory=list)
+-    weights: str = "lora"          # "lora": an adapter on the base; "full": the whole backbone is in the checkpoint (kev.train --full_ft)
++    weights: str = "lora"          # "lora": an adapter on the base; "full": the whole backbone is in the checkpoint (kev.train --full_ft); "head": the untouched base, only the head was trained (--lora 0)
++    read_layer: int | None = None  # the decoder layer the head reads (kev.model.truncate_reader); None = the last
+     extra: dict = field(default_factory=dict)
+ 
+-    KNOWN = ("base", "head", "base_revision", "lora", "head_dim", "option_isolation", "special_embeddings", "weights_dtype", "temperature", "holdout", "weights")
++    KNOWN = ("base", "head", "base_revision", "lora", "head_dim", "option_isolation", "special_embeddings", "weights_dtype", "temperature", "holdout", "weights", "read_layer")
+ 
+     @classmethod
+     def from_dict(cls, d):
+@@ -182,7 +183,7 @@ class Checkpoint:
+     def full(self):
+         """The loader rule (module docstring): True for a full-weight checkpoint, False for a LoRA adapter; head.pt's
+         `weights` must agree with the files."""
+-        found = "lora" if self.file("adapter_config.json").exists() else "full" if self.file("config.json").exists() and self.shards() else None
++        found = "lora" if self.file("adapter_config.json").exists() else "full" if self.file("config.json").exists() and self.shards() else "head"
+         if found != self.meta.weights:
+             raise ValueError(f"{self.path}: head.pt says weights={self.meta.weights!r} but the directory holds "
+                              f"{ {'lora': 'an adapter', 'full': 'backbone weights'}.get(found, 'neither an adapter nor backbone weights') }")
+@@ -195,6 +196,7 @@ class Checkpoint:
+     def weights_sha256(self):
+         """What a run's provenance pins: the adapter file's sha256, or for full weights the sha256 over every shard's."""
+         from .suite import digest   # lazy: the Space vendors this module without kev/suite.py
++        if self.meta.weights == "head": return digest(self.file("head.pt"))
+         if not self.full: return digest(self.file("adapter_model.safetensors"))
+         import hashlib
+         return hashlib.sha256("".join(f"{p.name}:{digest(p)}\n" for p in self.shards()).encode()).hexdigest()
+@@ -247,6 +249,7 @@ class Checkpoint:
+         (kev.mlx_model.load_full; strict names/shapes/dtype), nothing merged. Refusals come before the mlx-lm import, which
+         would otherwise hide them on a machine without it."""
+         full = self.full
++        if self.meta.weights == "head" or self.meta.read_layer: raise ValueError("head-only and read_layer checkpoints run on backend=torch")
+         if not full and not opts.merge: raise ValueError("the MLX backend always merges the adapter (KEV_MERGE=0 needs backend=torch)")
+         if self.meta.option_isolation: raise ValueError("option_isolation needs the packed mask; not available on the MLX backend")
+         if not self.hybrid_base(): raise ValueError(f"the MLX backend is for the hybrid (Qwen3.5) bases; {self.path if full else self.meta.base} is attention-only and runs on MPS with backend=torch")
+@@ -260,7 +263,7 @@ class Checkpoint:
+         return MLXDecisionModel(lm, pad_id(tok), head_dim=self.meta.head_dim)
+ 
+     def _load_torch(self, tok, device, opts):
+-        m, merged = self._full_torch(tok, device, opts) if self.full else self._adapted_torch(tok, device, opts)
++        m, merged = self._full_torch(tok, device, opts) if self.full else self._head_torch(tok, device, opts) if self.meta.weights == "head" else self._adapted_torch(tok, device, opts)
+         serving = str(device).startswith("cuda") and m.hybrid
+         if opts.fused and serving and merged:   # fused projections need plain (merged or full) weights
+             from .fused_qwen35 import fuse
+@@ -288,7 +291,14 @@ class Checkpoint:
+         values computed in fp32). Nothing to merge (`load` refuses lora_scale for full weights on either backend)."""
+         meta = self.meta
+         return DecisionModel(meta.base, tok, device, head_dim=meta.head_dim, option_isolation=meta.option_isolation,
+-                             dtype=opts.dtype or getattr(torch, self.saved_dtype()), attn=opts.attn, weights=self.path), True
++                             dtype=opts.dtype or getattr(torch, self.saved_dtype()), attn=opts.attn, weights=self.path, read_layer=meta.read_layer), True
++
++    def _head_torch(self, tok, device, opts):
++        """-> (model, True): the base as published (truncated at read_layer), only the head is the checkpoint's."""
++        meta = self.meta
++        dtype = opts.dtype or (torch.bfloat16 if meta.weights_dtype == "bf16" else torch.float32)
++        return DecisionModel(meta.base, tok, device, revision=meta.base_revision, head_dim=meta.head_dim, option_isolation=meta.option_isolation,
++                             dtype=dtype, attn=opts.attn, read_layer=meta.read_layer), True
+ 
+     def _adapted_torch(self, tok, device, opts):
+         """-> (model, whether the adapter was merged): the base with this checkpoint's LoRA."""
+@@ -302,7 +312,7 @@ class Checkpoint:
+             dtype, merge = torch.bfloat16, merge and bool(opts.fused)
+         merge = merge and not self.adapter_config().get("trainable_token_indices")   # token-trained adapters stay unmerged
+         m = DecisionModel(meta.base, tok, device, lora=None, revision=meta.base_revision, head_dim=meta.head_dim,
+-                          option_isolation=meta.option_isolation, dtype=dtype, attn=opts.attn)
++                          option_isolation=meta.option_isolation, dtype=dtype, attn=opts.attn, read_layer=meta.read_layer)
+         m.lm = PeftModel.from_pretrained(m.lm, self.path, torch_device=str(device)).to(device)   # trainable token embeddings, if any, live in the adapter
+         if opts.lora_scale != 1:
+             for module in m.lm.modules():
+@@ -313,7 +323,7 @@ class Checkpoint:
+         if dtype != torch.float32: m.lm = m.lm.to(dtype)
+         return m, merge
+ 
+-    COMPAT_FIELDS = ("base", "base_revision", "lora", "head_dim", "option_isolation", "special_embeddings", "weights")
++    COMPAT_FIELDS = ("base", "base_revision", "lora", "head_dim", "option_isolation", "special_embeddings", "weights", "read_layer")
+ 
+     def warm_start(self, model, ours):
+         """Delta training: load this checkpoint's weights (adapter, or full backbone) and pointer head into `model` (a fresh
+@@ -325,7 +335,7 @@ class Checkpoint:
+             theirs, mine = getattr(self.meta, name), getattr(ours, name)
+             if theirs != mine and not (name == "base_revision" and None in (theirs, mine)):
+                 raise ValueError(f"--init_from {self.path}: {name} is {theirs!r} there and {mine!r} here")
+-        tensors = self._load_backbone_into(model.lm) if self.full else self._load_adapter_into(model.lm)
++        tensors = 0 if self.meta.weights == "head" else self._load_backbone_into(model.lm) if self.full else self._load_adapter_into(model.lm)
+         model.head.load_state_dict(self.meta.head)
+         return {"init_from": self.requested, "resolved": self.path, "weights_sha256": self.weights_sha256(),
+                 "head_sha256": digest(self.file("head.pt")), "tensors": tensors}
+diff --git a/kev/model.py b/kev/model.py
+index 1fffa11..3b2c4a0 100644
+--- a/kev/model.py
++++ b/kev/model.py
+@@ -84,6 +84,17 @@ def user_tokens(tok, text):
+ OPT_NONE, OPT_DECIDE = -1, -2   # values of enc["opt"]: instruction/state tokens, and the <decide> token
+ 
+ 
++def truncate_reader(lm, n):
++    """Read point (dbias composition study): keep the first n decoder layers, so last_hidden_state is layer n's output
++    through the backbone's own final norm. Layers above n cannot affect the readout, so dropping them is exact."""
++    total = len(lm.layers)
++    if not 1 <= n <= total: raise ValueError(f"read_layer must be in [1, {total}], got {n}")
++    if n == total: return
++    lm.layers = lm.layers[:n]
++    lm.config.num_hidden_layers = n
++    if getattr(lm.config, "layer_types", None): lm.config.layer_types = list(lm.config.layer_types[:n])
++
++
+ def encode(tok, rec, max_state=MAX_STATE, max_branch=MAX_BRANCH, strict=False, option_isolation=False):
+     """Pack one record: [<state> ...] then per-question [<q> instr <opt> o </opt>... <decide>].
+ 
+@@ -242,8 +253,10 @@ def probs_one(model, enc, prefix, keep):
+ 
+ class DecisionModel(nn.Module):
+     def __init__(self, name, tok, device, lora=None, revision=None, attn=None, head_dim=256, option_isolation=False, special_embeddings=False, lora_targets="all", dtype=torch.float32,
+-                 weights=None, direct_load=False):
+-        """weights: a full-weight checkpoint directory whose saved backbone replaces the base's (kev.checkpoint's loader rule).
++                 weights=None, direct_load=False, read_layer=None, frozen=False):
++        """read_layer: read the head from this decoder layer (truncate_reader); None = the last. frozen: no LoRA and no
++        trainable backbone weight, only the head trains (dbias composition study).
++        weights: a full-weight checkpoint directory whose saved backbone replaces the base's (kev.checkpoint's loader rule).
+         direct_load: load the backbone straight onto `device` (transformers device_map) instead of staging it in host memory;
+         full-weight training on several GPUs in one container needs it (N processes x a 51 GB checkpoint otherwise). Off by
+         default: it changes where the rotary buffers are computed, so every other path keeps its bits."""
+@@ -255,6 +268,10 @@ class DecisionModel(nn.Module):
+         load = {"dtype": dtype, "attn_implementation": attn}
+         if direct_load: load["device_map"] = {"": torch.cuda.current_device() if device == "cuda" else device}   # "cuda": under torchrun, this rank's GPU
+         self.lm = AutoModel.from_pretrained(weights, **load) if weights else AutoModelForCausalLM.from_pretrained(name, revision=revision, **load).model
++        if read_layer: truncate_reader(self.lm, read_layer)
++        if frozen and lora: raise ValueError("frozen means no LoRA")
++        if frozen: self.lm.requires_grad_(False)
++        self.read_layer, self.frozen = read_layer, frozen
+         self.pad_id = pad_id(tok)
+         # hybrid backbones (Qwen3.5: Gated DeltaNet layers, recurrent) cannot honour the block-causal mask, so every
+         # question runs as its own causal row continuing from the state (rows_of). Attention-only backbones keep the
+diff --git a/kev/train.py b/kev/train.py
+index 15c8cde..de078dd 100644
+--- a/kev/train.py
++++ b/kev/train.py
+@@ -375,7 +375,8 @@ def parse_args():
+     ap.add_argument("--lr", type=float, default=2e-4)
+     ap.add_argument("--head_lr", type=float, default=0.0, help="separate learning rate for the pointer head (0 = same as --lr); the head trains from scratch")
+     ap.add_argument("--weight_decay", type=float, default=0.01, help="AdamW weight decay on LoRA and head parameters")
+-    ap.add_argument("--lora", type=int, default=16)
++    ap.add_argument("--lora", type=int, default=16, help="LoRA rank; 0 = frozen reader, only the pointer head trains (dbias composition study)")
++    ap.add_argument("--read_layer", type=int, default=0, help="decoder layer the head reads (kev.model.truncate_reader); 0 = the last")
+     ap.add_argument("--accum", type=int, default=8)
+     ap.add_argument("--holdout", default="", help="comma-separated sources excluded from training (evaluated as out-of-source)")
+     ap.add_argument("--perm_kl", type=float, default=0.0, help="weight of symmetric KL between predictions under two option orders")
+@@ -438,8 +439,10 @@ def parse_args():
+     ap.add_argument("--seed", type=int, default=0)
+     a = ap.parse_args()
+     if a.shared_prefix is None: a.shared_prefix = a.full_ft
+-    if min(a.epochs, a.accum, a.n_per_source, a.lora, a.batch, a.synthetic_repeat) < 1 or not 0 < a.public_frac <= 1:
+-        ap.error("epochs, accum, n_per_source, lora, batch and synthetic_repeat must be positive; 0 < public_frac <= 1")
++    if min(a.epochs, a.accum, a.n_per_source, a.batch, a.synthetic_repeat) < 1 or min(a.lora, a.read_layer) < 0 or not 0 < a.public_frac <= 1:
++        ap.error("epochs, accum, n_per_source, batch and synthetic_repeat must be positive, lora and read_layer >= 0; 0 < public_frac <= 1")
++    if a.lora == 0 and not a.full_ft and a.special_embeddings:
++        ap.error("--lora 0 (frozen reader) trains no embeddings; drop --special_embeddings")
+     if a.dtype == "bf16" and a.device != "cuda":
+         ap.error("--dtype bf16 requires --device cuda")
+     if a.lr <= 0 or a.head_lr < 0 or a.weight_decay < 0 or min(a.ord_w, a.perm_kl, a.anchor_w) < 0 or not 0 <= a.perm_frac <= 1:
+@@ -473,10 +476,10 @@ def parse_args():
+         ap.error("resume points are for full-weight runs (--full_ft 1)")
+     try: fractions = full_ft.snapshot_fractions(a.snapshot_fractions)
+     except ValueError as error: ap.error(str(error))
+-    if a.snapshot_every_steps < 0 or ((fractions or a.snapshot_every_steps) and not a.full_ft):
+-        ap.error("snapshots (--snapshot_fractions, --snapshot_every_steps >= 0) are for full-weight runs (--full_ft 1)")
+-    # kev.budget.MAX_SNAPSHOTS; an every-N plan without --max_steps is checked in main, once the run's steps are known
+-    if not (a.snapshot_every_steps and not a.max_steps) and (problem := full_ft.too_many_snapshots(fractions, a.snapshot_every_steps, a.max_steps or None)):
++    if a.snapshot_every_steps < 0:
++        ap.error("--snapshot_every_steps must be >= 0")
++    # kev.budget.MAX_SNAPSHOTS (full weights only: adapter and head snapshots are small); an every-N plan without --max_steps is checked in main
++    if a.full_ft and not (a.snapshot_every_steps and not a.max_steps) and (problem := full_ft.too_many_snapshots(fractions, a.snapshot_every_steps, a.max_steps or None)):
+         ap.error(problem)
+     if Path(a.out).exists() and not a.resume and os.environ.get("RANK", "0") == "0":   # under torchrun rank 0 creates it; the others would race it
+         ap.error("refusing to overwrite an existing run")
+@@ -489,6 +492,30 @@ def snapshot_root(a):
+     return Path(a.snapshot_dir or f"{a.out}-snapshots")
+ 
+ 
++class LightSnapshots:
++    """Snapshots of a LoRA or frozen-reader run (dbias composition study), laid out like full_ft.SnapshotWriter's:
++    <root>/step-<N>/checkpoint with the adapter (none for a frozen reader), head.pt, tokenizer, then SNAPSHOT_INFO."""
++
++    def __init__(self, root, steps):
++        self.root, self.steps, self.written = Path(root), set(steps), []
++
++    def due(self, step):
++        return step in self.steps and step not in full_ft.completed_snapshots(self.root)
++
++    def save(self, step, lm, finish, info):
++        started, target = time.time(), full_ft.snapshot_path(self.root, step)
++        if target.exists(): shutil.rmtree(target)   # an incomplete write
++        target.mkdir(parents=True)
++        if hasattr(lm, "peft_config"): lm.save_pretrained(target)
++        finish(target)
++        timing = {"step": step, "blocking_seconds": round(time.time() - started, 1), "write_seconds": round(time.time() - started, 1)}
++        write_json(target / full_ft.SNAPSHOT_INFO, {**info, **timing}, atomic=True)
++        self.written.append(timing)
++        print(f"snapshot step {step}: {target}", flush=True)
++
++    def wait(self): pass
++
++
+ def finish_checkpoint(out, meta, tok):
+     """What a checkpoint holds besides the backbone (or adapter): head.pt and the tokenizer files. The final checkpoint and
+     every snapshot are finished the same way, so a snapshot loads like the checkpoint it precedes."""
+@@ -540,15 +567,18 @@ def main():
+     anchor_sources = set(a.anchor_sources.split(",")) if a.anchor_sources else None
+ 
+     tok = load_tokenizer(a.base, revision=revision)
+-    model = DecisionModel(a.base, tok, dev, lora=None if a.full_ft else a.lora, revision=revision, head_dim=a.head_dim, lora_targets=a.lora_targets,
++    frozen = not a.full_ft and a.lora == 0
++    model = DecisionModel(a.base, tok, dev, lora=None if a.full_ft or frozen else a.lora, revision=revision, head_dim=a.head_dim, lora_targets=a.lora_targets,
+                           option_isolation=bool(a.option_isolation), special_embeddings=bool(a.special_embeddings),
+-                          dtype=torch.bfloat16 if a.weights_dtype == "bf16" else torch.float32, direct_load=bool(a.full_ft))
++                          dtype=torch.bfloat16 if a.weights_dtype == "bf16" else torch.float32, direct_load=bool(a.full_ft),
++                          read_layer=a.read_layer or None, frozen=frozen)
+     if a.checkpointing:
+         model.lm.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+     model.lm.config.use_cache = False
+     # what this run will save as head.pt; also the architecture a warm start must match
+     meta = Meta(base=a.base, base_revision=revision, lora=0 if a.full_ft else a.lora, head_dim=a.head_dim, option_isolation=bool(a.option_isolation),
+-                special_embeddings=bool(a.special_embeddings), weights_dtype=a.weights_dtype, holdout=holdout, weights="full" if a.full_ft else "lora")
++                special_embeddings=bool(a.special_embeddings), weights_dtype=a.weights_dtype, holdout=holdout,
++                weights="full" if a.full_ft else "head" if frozen else "lora", read_layer=a.read_layer or None)
+     init_source = None
+     if a.init_from:
+         # delta mode (PR #9, Radexito): start from an already trained adapter (or full backbone) + pointer head instead of the
+@@ -597,8 +627,9 @@ def main():
+         print(f"resumed from {resume_dir / position['dir']}: step {step}, epoch {start_epoch}, micro-batch {start_mb}", flush=True)
+     writer = full_ft.ResumeWriter(resume_dir, background=world > 1) if a.full_ft else None   # FSDP2: state on the GPUs, written from a host copy
+     snapshots = None
+-    if a.full_ft and (plan_steps := full_ft.snapshot_steps(steps, full_ft.snapshot_fractions(a.snapshot_fractions), a.snapshot_every_steps)):
+-        snapshots = full_ft.SnapshotWriter(snapshot_root(a), plan_steps, background=world > 1)   # FSDP2: written from rank 0's gathered copy
++    if plan_steps := full_ft.snapshot_steps(steps, full_ft.snapshot_fractions(a.snapshot_fractions), a.snapshot_every_steps):
++        # full weights: FSDP2 writes from rank 0's gathered copy; LoRA / frozen reader: the adapter and head, written in place
++        snapshots = full_ft.SnapshotWriter(snapshot_root(a), plan_steps, background=world > 1) if a.full_ft else LightSnapshots(snapshot_root(a), plan_steps)
+         print(f"snapshots after optimizer steps {plan_steps} of {steps} -> {snapshot_root(a)}/step-<N>/checkpoint", flush=True)
+         if position and (missed := snapshots.missed(step)):
+             print(f"!!! snapshot(s) at step(s) {missed} are missing and cannot be written: this run continues from step {step}", flush=True)
+@@ -660,7 +691,7 @@ def main():
+ 
+     wall = time.time() - t0
+     if a.full_ft: full_ft.save_backbone(model.lm, a.out)   # every rank: FSDP2 gathers to rank 0
+-    else: model.lm.save_pretrained(a.out)
++    elif not frozen: model.lm.save_pretrained(a.out)   # a frozen reader saves no backbone: head.pt names the base
+     if rank: return
+     backbone_seconds = time.time() - t0 - wall
+     shutil.rmtree(resume_dir, ignore_errors=True)   # the checkpoint supersedes it
+diff --git a/tests/test_composition.py b/tests/test_composition.py
+new file mode 100644
+index 0000000..c8b0bd6
+--- /dev/null
++++ b/tests/test_composition.py
+@@ -0,0 +1,65 @@
++"""dbias composition study: read depth (truncate_reader) and frozen-reader (head-only) checkpoints.
++Needs Qwen/Qwen3-0.6B-Base and Qwen/Qwen3.5-0.8B in the HF cache. Not run in CI.
++Run: uv run python -m pytest tests/test_composition.py -q
++"""
++import pytest
++import torch
++
++BASES = [("Qwen/Qwen3-0.6B-Base", "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", 14),
++         ("Qwen/Qwen3.5-0.8B", "2fc06364715b967f1860aea9cf38778875588b17", 13)]
++REC = {"state": "Ticket: the invoice was charged twice and the customer wants a refund.",
++       "questions": [{"qtype": "choice", "instr": "Which team?", "options": ["billing", "shipping", "other"], "label": 0},
++                     {"qtype": "noul", "instr": "Urgent?", "options": ["no", "yes"], "label": 1}]}
++
++
++@pytest.mark.parametrize("base,revision,n", BASES)
++def test_truncated_reader_equals_layer_n_through_the_final_norm(base, revision, n):
++    from transformers import AutoModelForCausalLM
++    from kev.model import truncate_reader
++    lm = AutoModelForCausalLM.from_pretrained(base, revision=revision, dtype=torch.float32).model.eval()
++    ids = torch.tensor([[9707, 11, 1879, 0, 576, 374, 264, 1273, 13]])
++    with torch.no_grad():
++        want = lm.norm(lm(input_ids=ids, output_hidden_states=True).hidden_states[n])
++        truncate_reader(lm, n)
++        got = lm(input_ids=ids).last_hidden_state
++    assert len(lm.layers) == n and (got - want).abs().max() < 1e-4
++
++
++@pytest.mark.parametrize("base,revision,n", BASES)
++def test_head_only_checkpoint_round_trips(base, revision, n, tmp_path):
++    from kev.checkpoint import Checkpoint, Meta, write_meta
++    from kev.model import DecisionModel, load_tokenizer
++    tok = load_tokenizer(base, revision=revision)
++    torch.manual_seed(0)
++    m = DecisionModel(base, tok, "cpu", revision=revision, read_layer=n, frozen=True).eval()
++    assert [p for p in m.parameters() if p.requires_grad] == list(m.head.parameters())
++    write_meta(tmp_path, Meta(base=base, base_revision=revision, lora=0, head=m.head.state_dict(), weights="head", read_layer=n))
++    tok.save_pretrained(tmp_path)
++    ck = Checkpoint(str(tmp_path))
++    _, back = ck.load("cpu")
++    assert not ck.full and len(back.lm.layers) == n
++    with torch.no_grad():
++        a, b = torch.cat(m.probs(m.encode(tok, REC))), torch.cat(back.probs(back.encode(tok, REC)))
++    assert (a - b).abs().max() < 1e-6
++
++
++def test_lora_at_a_read_layer_merges_exactly(tmp_path):
++    """A LoRA trained on a truncated reader reloads onto the same truncation, merged or not."""
++    from kev.checkpoint import Checkpoint, LoadOptions, Meta, write_meta
++    from kev.model import DecisionModel, load_tokenizer
++    base, revision, n = BASES[0]
++    tok = load_tokenizer(base, revision=revision)
++    torch.manual_seed(0)
++    m = DecisionModel(base, tok, "cpu", revision=revision, lora=4, lora_targets="qv", read_layer=n)
++    for name, p in m.lm.named_parameters():
++        if "lora_B" in name: torch.nn.init.normal_(p, std=0.02)   # a non-zero adapter
++    m.lm.save_pretrained(tmp_path)
++    write_meta(tmp_path, Meta(base=base, base_revision=revision, lora=4, head=m.head.state_dict(), read_layer=n))
++    tok.save_pretrained(tmp_path)
++    _, a = Checkpoint(str(tmp_path)).load("cpu", LoadOptions(merge=False))
++    _, b = Checkpoint(str(tmp_path)).load("cpu", LoadOptions(merge=True))
++    m.eval()
++    with torch.no_grad():
++        ref = torch.cat(m.probs(m.encode(tok, REC)))
++        for x in (a, b):
++            assert len(x.lm.layers) == n and (torch.cat(x.probs(x.encode(tok, REC))) - ref).abs().max() < 1e-5
+diff --git a/tests/test_unit.py b/tests/test_unit.py
+index 0557c4d..1e5a397 100644
+--- a/tests/test_unit.py
++++ b/tests/test_unit.py
+@@ -1493,9 +1493,9 @@ def test_snapshot_schedule_and_trial_knobs(monkeypatch, capsys, tmp_path):
+     assert snapshot_fractions("0.5,0.25") == (0.25, 0.5) and snapshot_fractions("none") == snapshot_fractions("") == ()
+     for bad in ("1", "0", "0.5,x"):
+         with pytest.raises(ValueError): snapshot_fractions(bad)
++    assert _parse_train(monkeypatch, "--snapshot_fractions", "0.5").snapshot_fractions == "0.5"   # LoRA / head-only snapshots (dbias composition study)
+     with pytest.raises(SystemExit):
+-        _parse_train(monkeypatch, "--snapshot_fractions", "0.5")
+-    assert "snapshots (--snapshot_fractions" in capsys.readouterr().err
++        _parse_train(monkeypatch, "--snapshot_every_steps", "-1")
+     assert _parse_train(monkeypatch, *FULL, "--snapshot_fractions", "0.5").snapshot_fractions == "0.5"
+     manifest = {"base_revisions": {"b": "0" * 40}, "trainable_sources": []}
+     full = {"base": "b", "full_ft": 1, "weights_dtype": "bf16"}

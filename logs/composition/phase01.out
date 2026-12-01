@@ -1,0 +1,3 @@
+=== 18:15 train base-frozen-L24
+    base-frozen-L24 dev {"acc":0.5799050632911392,"nll":0.9942469831991041,"n":1264}
+=== 08:25 train base-frozen-L24-lr1e-3

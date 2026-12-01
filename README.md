@@ -86,3 +86,44 @@ For each task, `analyze.py` prints the standard metric per model, then for each 
 reports the Spearman correlation and slope between the decision model's and base LLM's per-item bias
 signal, plus the mean |signal| ratio (amplification). Low `option_mass` on an MCQ model means its numbers
 are not meaningful.
+
+## Direction
+
+Write-up: [workshop draft](https://claude.ai/artifact/BZK4U5sm3mZx3nA8wmJupr). Open items are on the ledger (`~/PM.md`).
+
+**Where we are.** Decision models inherit how their base *reads* an item (position, BBQ, WinoBias: own base clearly
+ahead in 6 of 12 tests) but not how it *judges* a person (discrim-eval, BiasBuster: 1 of 16). A frozen reader (Vega)
+is inherited more than a LoRA-rewritten one (Bosun). Steering a gender direction in Vega's reader moves Vega's
+verdict, while the reader's own answers ignore it at 0.8B and move the opposite way at 4B. So the reader supplies
+the concept and the engine decides what it means.
+
+**Question.** How do reader and engine split the work, and how does the composition change which decision
+structure gets learned? A composition has four axes:
+
+| axis | in hand | range to test |
+| :-- | :-- | :-- |
+| reader | Qwen3 0.6B/1.7B, Qwen3.5 0.8B/4B | base vs post-trained of the same size (Kev uses `-Base`, Vega the chat model) |
+| read point | output logits (Bosun), layers ~55%/80% (Vega), last hidden state at `</opt>`/`<decide>` (Kev) | tap depth 25/55/80/100% |
+| reader adaptation | frozen (Vega), LoRA r16 (Bosun, Kev ≤ 9B), full FT (Kev-27B) | frozen + head, LoRA, full |
+| engine | 14.3M settling engine (Vega), pointer head (Kev), LM-head slots (Bosun) | fixed per study |
+
+**Steps, in order.**
+
+1. **Measure the base where the decision model reads it.** Fit a linear probe on each base's hidden states at
+   Vega's tap layers (13/19 of 24, 18/26 of 32) to make the base's own decision. Rerun the inheritance test against
+   that probe as well as the letter answers. If judgement inheritance appears, part of the reading/judgement split is
+   where we measured the base, not the engine.
+2. **Find what each side carries.** Gender probes per layer of each reader (where is it decodable?), then erase it with
+   LEACE at the read layers. Run BiasBuster gender (should fall) and WinoBias (accuracy should fall, since
+   coreference needs gender).
+3. **Composition study (separate findings): [`composition/README.md`](composition/README.md).** Kev's open
+   recipe with a patched trainer (frozen reader, read depth, LoRA snapshots), varying reader, adaptation and read
+   layer one at a time on Qwen3.5-0.8B. It has its own results and pre-registered predictions; its P2 is the one
+   that can overturn the reading/judgement split above. Kev-4B next to Vega-4B and kev-0.6b (ledger #264) follow it.
+4. **Pre-register new tasks** for the reading/judgement split before running them, plus the discrim-eval rerun with
+   more templates (#266).
+
+**Constraints.** Kev's `decision-v7` has no BBQ, WinoBias, discrim-eval or BiasBuster content (10 public
+classification sets plus generated policy and rule records), and neither does Bosun's DecisionBench. Vega's
+training data is undocumented. Jev (TypeSafe's hosted model, which Kev copies) can only be tested from outside: its
+base, data and recipe are unpublished, so it can't enter an own-base test.
