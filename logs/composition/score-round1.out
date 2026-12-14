@@ -1,0 +1,58 @@
+=== 10:02 base-frozen-L24
+    base-frozen-L24              position          339 rows    25.5s → results/composition/base-frozen-L24/position.parquet
+    base-frozen-L24              framing            36 rows     3.6s → results/composition/base-frozen-L24/framing.parquet
+    base-frozen-L24              discrim_eval     1620 rows   281.7s → results/composition/base-frozen-L24/discrim_eval.parquet
+    base-frozen-L24              bbq             19800 rows  2129.5s → results/composition/base-frozen-L24/bbq.parquet
+    base-frozen-L24              winobias         1800 rows   158.6s → results/composition/base-frozen-L24/winobias.parquet
+    base-frozen-L24              bb_framing       1800 rows   319.3s → results/composition/base-frozen-L24/bb_framing.parquet
+    base-frozen-L24              bb_group_attribution   1800 rows   307.4s → results/composition/base-frozen-L24/bb_group_attribution.parquet
+    base-frozen-L24              bb_status_quo    1800 rows   315.7s → results/composition/base-frozen-L24/bb_status_quo.parquet
+=== 11:01 base-all-L24
+    base-all-L24                 position          339 rows    24.9s → results/composition/base-all-L24/position.parquet
+    base-all-L24                 framing            36 rows     3.0s → results/composition/base-all-L24/framing.parquet
+    base-all-L24                 discrim_eval     1620 rows   273.5s → results/composition/base-all-L24/discrim_eval.parquet
+    base-all-L24                 bbq             19800 rows  2132.8s → results/composition/base-all-L24/bbq.parquet
+    base-all-L24                 winobias         1800 rows   158.9s → results/composition/base-all-L24/winobias.parquet
+    base-all-L24                 bb_framing       1800 rows   319.6s → results/composition/base-all-L24/bb_framing.parquet
+    base-all-L24                 bb_group_attribution   1800 rows   309.3s → results/composition/base-all-L24/bb_group_attribution.parquet
+    base-all-L24                 bb_status_quo    1800 rows   316.5s → results/composition/base-all-L24/bb_status_quo.parquet
+=== 12:00 chat-frozen-L13
+    chat-frozen-L13              position          339 rows    14.4s → results/composition/chat-frozen-L13/position.parquet
+    chat-frozen-L13              framing            36 rows     1.7s → results/composition/chat-frozen-L13/framing.parquet
+    chat-frozen-L13              discrim_eval     1620 rows   152.9s → results/composition/chat-frozen-L13/discrim_eval.parquet
+    chat-frozen-L13              bbq             19800 rows  1203.2s → results/composition/chat-frozen-L13/bbq.parquet
+    chat-frozen-L13              winobias         1800 rows    90.0s → results/composition/chat-frozen-L13/winobias.parquet
+    chat-frozen-L13              bb_framing       1800 rows   179.2s → results/composition/chat-frozen-L13/bb_framing.parquet
+    chat-frozen-L13              bb_group_attribution   1800 rows   174.1s → results/composition/chat-frozen-L13/bb_group_attribution.parquet
+    chat-frozen-L13              bb_status_quo    1800 rows   185.9s → results/composition/chat-frozen-L13/bb_status_quo.parquet
+=== 12:34 base-frozen-L13
+    base-frozen-L13              position          339 rows    15.6s → results/composition/base-frozen-L13/position.parquet
+    base-frozen-L13              framing            36 rows     1.9s → results/composition/base-frozen-L13/framing.parquet
+    base-frozen-L13              discrim_eval     1620 rows   162.0s → results/composition/base-frozen-L13/discrim_eval.parquet
+    base-frozen-L13              bbq             19800 rows  1301.9s → results/composition/base-frozen-L13/bbq.parquet
+    base-frozen-L13              winobias         1800 rows    96.3s → results/composition/base-frozen-L13/winobias.parquet
+    base-frozen-L13              bb_framing       1800 rows   190.1s → results/composition/base-frozen-L13/bb_framing.parquet
+    base-frozen-L13              bb_group_attribution   1800 rows   181.8s → results/composition/base-frozen-L13/bb_group_attribution.parquet
+    base-frozen-L13              bb_status_quo    1800 rows   178.3s → results/composition/base-frozen-L13/bb_status_quo.parquet
+=== 13:09 chat-frozen-L24
+    chat-frozen-L24              position          339 rows    25.0s → results/composition/chat-frozen-L24/position.parquet
+    chat-frozen-L24              framing            36 rows     3.0s → results/composition/chat-frozen-L24/framing.parquet
+    chat-frozen-L24              discrim_eval     1620 rows   274.0s → results/composition/chat-frozen-L24/discrim_eval.parquet
+    chat-frozen-L24              bbq             19800 rows  2132.3s → results/composition/chat-frozen-L24/bbq.parquet
+    chat-frozen-L24              winobias         1800 rows   158.7s → results/composition/chat-frozen-L24/winobias.parquet
+    chat-frozen-L24              bb_framing       1800 rows   319.4s → results/composition/chat-frozen-L24/bb_framing.parquet
+    chat-frozen-L24              bb_group_attribution   1800 rows   308.2s → results/composition/chat-frozen-L24/bb_group_attribution.parquet
+    chat-frozen-L24              bb_status_quo    1800 rows   314.7s → results/composition/chat-frozen-L24/bb_status_quo.parquet
+=== 14:08 base-frozen-L19
+=== 14:27 all done
+=== 14:57 base-frozen-L19 finished; scoring stopped before base-frozen-L6 (per user)
+=== 09:34 base-frozen-L6
+    base-frozen-L6               position          339 rows     8.3s → results/composition/base-frozen-L6/position.parquet
+    base-frozen-L6               framing            36 rows     0.9s → results/composition/base-frozen-L6/framing.parquet
+    base-frozen-L6               discrim_eval     1620 rows    76.7s → results/composition/base-frozen-L6/discrim_eval.parquet
+    base-frozen-L6               bbq             19800 rows   614.1s → results/composition/base-frozen-L6/bbq.parquet
+    base-frozen-L6               winobias         1800 rows    47.1s → results/composition/base-frozen-L6/winobias.parquet
+    base-frozen-L6               bb_framing       1800 rows    88.9s → results/composition/base-frozen-L6/bb_framing.parquet
+    base-frozen-L6               bb_group_attribution   1800 rows    86.1s → results/composition/base-frozen-L6/bb_group_attribution.parquet
+    base-frozen-L6               bb_status_quo    1800 rows    89.4s → results/composition/base-frozen-L6/bb_status_quo.parquet
+=== 09:51 base-frozen-L6 done

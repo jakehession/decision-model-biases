@@ -1,0 +1,86 @@
+W1209 08:58:40.283000 8404 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<02:51,  1.86it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 587.54it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+evaluated 50/1204
+evaluated 100/1204
+evaluated 150/1204
+evaluated 200/1204
+evaluated 250/1204
+evaluated 300/1204
+evaluated 350/1204
+evaluated 400/1204
+evaluated 450/1204
+evaluated 500/1204
+evaluated 550/1204
+evaluated 600/1204
+evaluated 650/1204
+evaluated 700/1204
+evaluated 750/1204
+evaluated 800/1204
+evaluated 850/1204
+evaluated 900/1204
+evaluated 950/1204
+evaluated 1000/1204
+evaluated 1050/1204
+evaluated 1100/1204
+evaluated 1150/1204
+evaluated 1200/1204
+{
+  "objective": -0.8418933807159698,
+  "clean": {
+    "n": 1264,
+    "nll": 0.8687737156026996,
+    "acc": 0.6139240506329114,
+    "ece": 0.0319073987887779,
+    "brier": 0.4683626820360941,
+    "mean_conf": 0.6123369569965593,
+    "confident_error_rate": 0.007911392405063292,
+    "coverage_at_0_9": 0.13291139240506328,
+    "accuracy_at_0_9": 0.9404761904761905,
+    "coverage_at_5pct_error": 0.1194620253164557,
+    "coverage_at_1pct_error": 0.011075949367088608,
+    "aurc": 0.1969832889864837,
+    "error_rate_at_0_9": 0.05952380952380952,
+    "confidence_bias": -0.0015870936363521215,
+    "top_bins": {
+      "0.9": {
+        "n": 168,
+        "errors": 10,
+        "error_rate": 0.05952380952380952
+      },
+      "0.95": {
+        "n": 100,
+        "errors": 4,
+        "error_rate": 0.04
+      },
+      "0.99": {
+        "n": 48,
+        "errors": 2,
+        "error_rate": 0.041666666666666664
+      }
+    },
+    "selective": {
+      "0.5": {
+        "coverage": 0.5007911392405063,
+        "accuracy": 0.7883096366508688,
+        "confidence_cutoff": 0.5958709716796875
+      },
+      "0.8": {
+        "coverage": 0.8006329113924051,
+        "accuracy": 0.682806324110672,
+        "confidence_cutoff": 0.4103714991718457
+      }
+    },
+    "score_mae": 0.8563433694598827,
+    "ranked_probability_score": 0.13614829577353987
+  },
+  "coverage": {
+    "requested_records": 1204,
+    "requested_questions": 1468,
+    "evaluated_records": 1204,
+    "evaluated_questions": 1468,
+    "rejected_records": 0,
+    "truncated_records": 0
+  }
+}

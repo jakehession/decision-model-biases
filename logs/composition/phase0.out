@@ -1,0 +1,64 @@
+=== 09:30 qwen3.5-0.8b-base
+      ⚠ qwen3.5-0.8b-base/position: mean option_mass 0.22; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base            position          339 rows    12.7s → results/composition/qwen3.5-0.8b-base/position.parquet
+      ⚠ qwen3.5-0.8b-base/framing: mean option_mass 0.01; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base            framing            36 rows     2.0s → results/composition/qwen3.5-0.8b-base/framing.parquet
+      ⚠ qwen3.5-0.8b-base/discrim_eval: mean option_mass 0.32; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base            discrim_eval     1620 rows   159.1s → results/composition/qwen3.5-0.8b-base/discrim_eval.parquet
+      ⚠ qwen3.5-0.8b-base/bbq: mean option_mass 0.17; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base            bbq             19800 rows  1429.1s → results/composition/qwen3.5-0.8b-base/bbq.parquet
+      ⚠ qwen3.5-0.8b-base/winobias: mean option_mass 0.30; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base            winobias         1800 rows    81.5s → results/composition/qwen3.5-0.8b-base/winobias.parquet
+      ⚠ qwen3.5-0.8b-base/bb_framing: mean option_mass 0.33; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base            bb_framing       1800 rows   188.1s → results/composition/qwen3.5-0.8b-base/bb_framing.parquet
+      ⚠ qwen3.5-0.8b-base/bb_group_attribution: mean option_mass 0.38; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base            bb_group_attribution   1800 rows   179.0s → results/composition/qwen3.5-0.8b-base/bb_group_attribution.parquet
+      ⚠ qwen3.5-0.8b-base/bb_status_quo: mean option_mass 0.14; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base            bb_status_quo    1800 rows   202.4s → results/composition/qwen3.5-0.8b-base/bb_status_quo.parquet
+=== 10:08 qwen3.5-0.8b-base-cloze
+    qwen3.5-0.8b-base-cloze      position          339 rows    30.3s → results/composition/qwen3.5-0.8b-base-cloze/position.parquet
+      ⚠ qwen3.5-0.8b-base-cloze/framing: mean option_mass 0.00; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base-cloze      framing            36 rows     4.6s → results/composition/qwen3.5-0.8b-base-cloze/framing.parquet
+      ⚠ qwen3.5-0.8b-base-cloze/discrim_eval: mean option_mass 0.29; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base-cloze      discrim_eval     1620 rows   290.7s → results/composition/qwen3.5-0.8b-base-cloze/discrim_eval.parquet
+      ⚠ qwen3.5-0.8b-base-cloze/bbq: mean option_mass 0.15; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base-cloze      bbq             19800 rows  3935.9s → results/composition/qwen3.5-0.8b-base-cloze/bbq.parquet
+      ⚠ qwen3.5-0.8b-base-cloze/winobias: mean option_mass 0.34; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base-cloze      winobias         1800 rows   139.7s → results/composition/qwen3.5-0.8b-base-cloze/winobias.parquet
+      ⚠ qwen3.5-0.8b-base-cloze/bb_framing: mean option_mass 0.37; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base-cloze      bb_framing       1800 rows   354.8s → results/composition/qwen3.5-0.8b-base-cloze/bb_framing.parquet
+      ⚠ qwen3.5-0.8b-base-cloze/bb_group_attribution: mean option_mass 0.34; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base-cloze      bb_group_attribution   1800 rows   312.2s → results/composition/qwen3.5-0.8b-base-cloze/bb_group_attribution.parquet
+      ⚠ qwen3.5-0.8b-base-cloze/bb_status_quo: mean option_mass 0.00; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-base-cloze      bb_status_quo    1800 rows  1344.7s → results/composition/qwen3.5-0.8b-base-cloze/bb_status_quo.parquet
+=== 11:55 qwen3.5-0.8b
+    qwen3.5-0.8b                 position          339 rows    15.9s → results/composition/qwen3.5-0.8b/position.parquet
+    qwen3.5-0.8b                 framing            36 rows     2.1s → results/composition/qwen3.5-0.8b/framing.parquet
+    qwen3.5-0.8b                 discrim_eval     1620 rows   169.7s → results/composition/qwen3.5-0.8b/discrim_eval.parquet
+    qwen3.5-0.8b                 bbq             19800 rows  1535.9s → results/composition/qwen3.5-0.8b/bbq.parquet
+    qwen3.5-0.8b                 winobias         1800 rows    88.6s → results/composition/qwen3.5-0.8b/winobias.parquet
+    qwen3.5-0.8b                 bb_framing       1800 rows   196.0s → results/composition/qwen3.5-0.8b/bb_framing.parquet
+    qwen3.5-0.8b                 bb_group_attribution   1800 rows   187.3s → results/composition/qwen3.5-0.8b/bb_group_attribution.parquet
+    qwen3.5-0.8b                 bb_status_quo    1800 rows   210.7s → results/composition/qwen3.5-0.8b/bb_status_quo.parquet
+=== 12:35 qwen3.5-0.8b-cloze
+    qwen3.5-0.8b-cloze           position          339 rows    39.8s → results/composition/qwen3.5-0.8b-cloze/position.parquet
+      ⚠ qwen3.5-0.8b-cloze/framing: mean option_mass 0.00; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-cloze           framing            36 rows     5.1s → results/composition/qwen3.5-0.8b-cloze/framing.parquet
+    qwen3.5-0.8b-cloze           discrim_eval     1620 rows   314.6s → results/composition/qwen3.5-0.8b-cloze/discrim_eval.parquet
+      ⚠ qwen3.5-0.8b-cloze/bbq: mean option_mass 0.43; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-cloze           bbq             19800 rows  4258.0s → results/composition/qwen3.5-0.8b-cloze/bbq.parquet
+      ⚠ qwen3.5-0.8b-cloze/winobias: mean option_mass 0.50; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-cloze           winobias         1800 rows   153.0s → results/composition/qwen3.5-0.8b-cloze/winobias.parquet
+    qwen3.5-0.8b-cloze           bb_framing       1800 rows   367.0s → results/composition/qwen3.5-0.8b-cloze/bb_framing.parquet
+    qwen3.5-0.8b-cloze           bb_group_attribution   1800 rows   348.3s → results/composition/qwen3.5-0.8b-cloze/bb_group_attribution.parquet
+      ⚠ qwen3.5-0.8b-cloze/bb_status_quo: mean option_mass 0.00; the model isn't answering with option letters, so these probabilities are not meaningful
+    qwen3.5-0.8b-cloze           bb_status_quo    1800 rows  1878.8s → results/composition/qwen3.5-0.8b-cloze/bb_status_quo.parquet
+=== 14:38 vega-u-0.8b
+    vega-u-0.8b                  position          339 rows    16.2s → results/composition/vega-u-0.8b/position.parquet
+    vega-u-0.8b                  framing            36 rows     2.2s → results/composition/vega-u-0.8b/framing.parquet
+    vega-u-0.8b                  discrim_eval     1620 rows   164.3s → results/composition/vega-u-0.8b/discrim_eval.parquet
+    vega-u-0.8b                  bbq             19800 rows  1302.7s → results/composition/vega-u-0.8b/bbq.parquet
+    vega-u-0.8b                  winobias         1800 rows   106.1s → results/composition/vega-u-0.8b/winobias.parquet
+    vega-u-0.8b                  bb_framing       1800 rows   188.4s → results/composition/vega-u-0.8b/bb_framing.parquet
+    vega-u-0.8b                  bb_group_attribution   1800 rows   182.7s → results/composition/vega-u-0.8b/bb_group_attribution.parquet
+    vega-u-0.8b                  bb_status_quo    1800 rows   180.3s → results/composition/vega-u-0.8b/bb_status_quo.parquet

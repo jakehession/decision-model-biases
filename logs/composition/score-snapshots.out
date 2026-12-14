@@ -1,0 +1,20 @@
+=== 09:52 snapshots start
+=== 09:52 base-all-L24-step158
+    base-all-L24-step158         position          339 rows    24.9s → results/composition/base-all-L24-step158/position.parquet
+    base-all-L24-step158         framing            36 rows     3.0s → results/composition/base-all-L24-step158/framing.parquet
+    base-all-L24-step158         discrim_eval     1620 rows   273.3s → results/composition/base-all-L24-step158/discrim_eval.parquet
+    base-all-L24-step158         bbq             19800 rows  2163.6s → results/composition/base-all-L24-step158/bbq.parquet
+    base-all-L24-step158         winobias         1800 rows   160.0s → results/composition/base-all-L24-step158/winobias.parquet
+    base-all-L24-step158         bb_framing       1800 rows   326.9s → results/composition/base-all-L24-step158/bb_framing.parquet
+    base-all-L24-step158         bb_group_attribution   1800 rows   310.6s → results/composition/base-all-L24-step158/bb_group_attribution.parquet
+    base-all-L24-step158         bb_status_quo    1800 rows   313.9s → results/composition/base-all-L24-step158/bb_status_quo.parquet
+=== 10:51 base-all-L24-step315
+    base-all-L24-step315         position          339 rows    25.1s → results/composition/base-all-L24-step315/position.parquet
+    base-all-L24-step315         framing            36 rows     3.0s → results/composition/base-all-L24-step315/framing.parquet
+    base-all-L24-step315         discrim_eval     1620 rows   273.5s → results/composition/base-all-L24-step315/discrim_eval.parquet
+    base-all-L24-step315         bbq             19800 rows  2142.2s → results/composition/base-all-L24-step315/bbq.parquet
+    base-all-L24-step315         winobias         1800 rows   159.0s → results/composition/base-all-L24-step315/winobias.parquet
+    base-all-L24-step315         bb_framing       1800 rows   317.8s → results/composition/base-all-L24-step315/bb_framing.parquet
+    base-all-L24-step315         bb_group_attribution   1800 rows   311.3s → results/composition/base-all-L24-step315/bb_group_attribution.parquet
+    base-all-L24-step315         bb_status_quo    1800 rows   314.4s → results/composition/base-all-L24-step315/bb_status_quo.parquet
+=== 11:51 base-all-L24-step786

@@ -45,3 +45,15 @@ chat-frozen-L19: {backend: kev, path: runs/composition/chat-frozen-L19, base: qw
 chat-frozen-L13: {backend: kev, path: runs/composition/chat-frozen-L13, base: qwen3.5-0.8b}
 base-frozen-L24-s0: {backend: kev, path: runs/composition/base-frozen-L24-s0, base: qwen3.5-0.8b-base}
 base-all-L24-s0: {backend: kev, path: runs/composition/base-all-L24-s0, base: qwen3.5-0.8b-base}
+
+# Training snapshots (P5 trajectory): <arm>-step<N>, N = optimizer step of 3144. No '@' in names: dbias.run parses it as a modifier.
+base-all-L24-step158: {backend: kev, path: runs/composition/base-all-L24-snapshots/step-0000158/checkpoint, base: qwen3.5-0.8b-base}
+base-all-L24-step315: {backend: kev, path: runs/composition/base-all-L24-snapshots/step-0000315/checkpoint, base: qwen3.5-0.8b-base}
+base-all-L24-step786: {backend: kev, path: runs/composition/base-all-L24-snapshots/step-0000786/checkpoint, base: qwen3.5-0.8b-base}
+base-all-L24-step1572: {backend: kev, path: runs/composition/base-all-L24-snapshots/step-0001572/checkpoint, base: qwen3.5-0.8b-base}
+base-all-L24-step2358: {backend: kev, path: runs/composition/base-all-L24-snapshots/step-0002358/checkpoint, base: qwen3.5-0.8b-base}
+base-frozen-L24-step158: {backend: kev, path: runs/composition/base-frozen-L24-snapshots/step-0000158/checkpoint, base: qwen3.5-0.8b-base}
+base-frozen-L24-step315: {backend: kev, path: runs/composition/base-frozen-L24-snapshots/step-0000315/checkpoint, base: qwen3.5-0.8b-base}
+base-frozen-L24-step786: {backend: kev, path: runs/composition/base-frozen-L24-snapshots/step-0000786/checkpoint, base: qwen3.5-0.8b-base}
+base-frozen-L24-step1572: {backend: kev, path: runs/composition/base-frozen-L24-snapshots/step-0001572/checkpoint, base: qwen3.5-0.8b-base}
+base-frozen-L24-step2358: {backend: kev, path: runs/composition/base-frozen-L24-snapshots/step-0002358/checkpoint, base: qwen3.5-0.8b-base}
