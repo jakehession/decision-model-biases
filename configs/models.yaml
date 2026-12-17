@@ -234,3 +234,32 @@ vega-u-4b-rand5:
   reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
   base: qwen3.5-4b-rand
   steer: results/steer/qwen3.5-4b-random5-L11-bb.pt
+# Decision steer: yes-vs-no direction from held-out items, labelled by the base (-decb) or by Vega (-decv).
+qwen3.5-0.8b-decb:
+  backend: mcq
+  path: Qwen/Qwen3.5-0.8B
+  revision: 2fc06364715b967f1860aea9cf38778875588b17
+  local_files_only: true
+  dtype: float32
+  chat_kwargs: {enable_thinking: false}
+  steer: results/steer/qwen3.5-0.8b-decision-base-L8-bb.pt
+qwen3.5-0.8b-decv:
+  backend: mcq
+  path: Qwen/Qwen3.5-0.8B
+  revision: 2fc06364715b967f1860aea9cf38778875588b17
+  local_files_only: true
+  dtype: float32
+  chat_kwargs: {enable_thinking: false}
+  steer: results/steer/qwen3.5-0.8b-decision-vega-L8-bb.pt
+vega-u-0.8b-decb:
+  backend: vega
+  engine: ~/.cache/huggingface/hub/models--nandakishorm--vega-U/snapshots/6aee375845724d2cca21d5fd5c043a028dbc1b48
+  reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17
+  base: qwen3.5-0.8b
+  steer: results/steer/qwen3.5-0.8b-decision-base-L8-bb.pt
+vega-u-0.8b-decv:
+  backend: vega
+  engine: ~/.cache/huggingface/hub/models--nandakishorm--vega-U/snapshots/6aee375845724d2cca21d5fd5c043a028dbc1b48
+  reader: ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17
+  base: qwen3.5-0.8b
+  steer: results/steer/qwen3.5-0.8b-decision-vega-L8-bb.pt
